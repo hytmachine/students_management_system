@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block title %}课程管理{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h2>课程管理</h2>
+  <a href="/courses/create" class="btn btn-primary">新增课程</a>
+</div>
+<div class="card">
+  <div class="table-responsive">
+    <table class="table table-hover mb-0">
+      <thead>
+        <tr>
+          <th>课程编号</th>
+          <th>课程名称</th>
+          <th>学分</th>
+          <th>授课教师</th>
+          <th width="140">操作</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for c in courses %}
+        <tr>
+          <td>{{ c.code }}</td>
+          <td>{{ c.name }}</td>
+          <td>{{ c.credit }}</td>
+          <td>{{ c.teacher_name or '-' }}</td>
+          <td>
+            <a href="/courses/{{ c.id }}/edit" class="btn btn-sm btn-outline-primary">编辑</a>
+            <form method="post" action="/courses/{{ c.id }}/delete" class="d-inline" onsubmit="return confirm('确定删除？相关成绩记录将一并删除。')">
+              <button type="submit" class="btn btn-sm btn-outline-danger">删除</button>
+            </form>
+          </td>
+        </tr>
+        {% else %}
+        <tr><td colspan="5" class="text-center text-muted py-4">暂无数据</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block title %}班级管理{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h2>班级管理</h2>
+  <a href="/classes/create" class="btn btn-primary">新增班级</a>
+</div>
+<div class="card">
+  <div class="table-responsive">
+    <table class="table table-hover mb-0">
+      <thead>
+        <tr>
+          <th>班级名称</th>
+          <th>年级</th>
+          <th>院系</th>
+          <th width="140">操作</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for c in classes %}
+        <tr>
+          <td>{{ c.name }}</td>
+          <td>{{ c.grade_year }}</td>
+          <td>{{ c.department or '-' }}</td>
+          <td>
+            <a href="/classes/{{ c.id }}/edit" class="btn btn-sm btn-outline-primary">编辑</a>
+            <form method="post" action="/classes/{{ c.id }}/delete" class="d-inline" onsubmit="return confirm('确定删除？班级内学生将变为未分班。')">
+              <button type="submit" class="btn btn-sm btn-outline-danger">删除</button>
+            </form>
+          </td>
+        </tr>
+        {% else %}
+        <tr><td colspan="4" class="text-center text-muted py-4">暂无数据</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

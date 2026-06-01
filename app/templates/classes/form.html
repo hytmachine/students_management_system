@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}{% if clazz %}编辑班级{% else %}新增班级{% endif %}{% endblock %}
+{% block content %}
+<h2 class="mb-3">{% if clazz %}编辑班级{% else %}新增班级{% endif %}</h2>
+{% if error %}<div class="alert alert-danger">{{ error }}</div>{% endif %}
+<div class="card">
+  <div class="card-body">
+    <form method="post" action="{% if clazz %}/classes/{{ clazz.id }}/edit{% else %}/classes/create{% endif %}">
+      <div class="mb-3">
+        <label class="form-label">班级名称 *</label>
+        <input type="text" name="name" class="form-control" required
+               value="{{ clazz.name if clazz else '' }}">
+      </div>
+      <div class="mb-3">
+        <label class="form-label">年级 *</label>
+        <input type="text" name="grade_year" class="form-control" required placeholder="如 2024"
+               value="{{ clazz.grade_year if clazz else '' }}">
+      </div>
+      <div class="mb-3">
+        <label class="form-label">院系</label>
+        <input type="text" name="department" class="form-control"
+               value="{{ clazz.department if clazz else '' }}">
+      </div>
+      <button type="submit" class="btn btn-primary">保存</button>
+      <a href="/classes" class="btn btn-secondary">返回</a>
+    </form>
+  </div>
+</div>
+{% endblock %}

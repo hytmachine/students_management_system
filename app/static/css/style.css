@@ -1,0 +1,33 @@
+body {
+  background-color: #f5f7fa;
+}
+
+.login-page {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+}
+
+.login-card {
+  width: 100%;
+  max-width: 400px;
+  border: none;
+  border-radius: 12px;
+}
+
+.stat-card {
+  border-width: 0 0 0 4px;
+  border-radius: 8px;
+}
+
+.card {
+  border-radius: 8px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+}
+
+.table th {
+  background-color: #f8f9fa;
+  font-weight: 600;
+}

@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block title %}成绩管理{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h2>成绩管理</h2>
+  <a href="/grades/create" class="btn btn-primary">录入成绩</a>
+</div>
+<div class="card">
+  <div class="table-responsive">
+    <table class="table table-hover mb-0">
+      <thead>
+        <tr>
+          <th>学号</th>
+          <th>学生</th>
+          <th>课程</th>
+          <th>学期</th>
+          <th>分数</th>
+          <th>考试日期</th>
+          <th width="140">操作</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for g in grades %}
+        <tr>
+          <td>{{ g.student.student_no }}</td>
+          <td>{{ g.student.name }}</td>
+          <td>{{ g.course.name }} ({{ g.course.code }})</td>
+          <td>{{ g.semester }}</td>
+          <td><strong>{{ g.score }}</strong></td>
+          <td>{{ g.exam_date or '-' }}</td>
+          <td>
+            <a href="/grades/{{ g.id }}/edit" class="btn btn-sm btn-outline-primary">编辑</a>
+            <form method="post" action="/grades/{{ g.id }}/delete" class="d-inline" onsubmit="return confirm('确定删除该成绩记录？')">
+              <button type="submit" class="btn btn-sm btn-outline-danger">删除</button>
+            </form>
+          </td>
+        </tr>
+        {% else %}
+        <tr><td colspan="7" class="text-center text-muted py-4">暂无数据</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}
